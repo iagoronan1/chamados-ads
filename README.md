@@ -1,104 +1,116 @@
-# chamados-ads
+# API de Chamados – Projeto chamados-ads
 
-**Estudante:** IAGO RONAN ALMINO OLIVEIRA  
+**Aluno:** Iago Ronan Almino Oliveira  
 **Matrícula:** 2025012453
 
 ## Objetivo
 
-Evoluir a API de chamados de suporte utilizando Python e Flask, como parte da atividade da Semana 02.
+Desenvolver uma API de chamados de suporte utilizando Python e Flask, como parte das atividades acadêmicas das Semanas 01, 02 e 03.
 
-Nesta etapa, foram implementadas as funcionalidades de cadastro, listagem e consulta de chamados por identificador. Os dados são armazenados temporariamente em memória, utilizando estruturas Python, sem a necessidade de banco de dados.
+O projeto permite cadastrar, consultar, atualizar e excluir chamados, utilizando armazenamento em memória.
 
 ## Tecnologias utilizadas
 
 - Python
 - Flask
-- uv
+- Flasgger
+- UV
+- Swagger UI
+- Git e GitHub
 
-## Instalação das dependências
+## Instalação
 
-Com o projeto clonado e o uv instalado, execute:
+Clone o repositório:
 
 ```bash
-uv sync --locked
+git clone https://github.com/iagoronan1/chamados-ads.git
 ```
 
-## Como executar a aplicação
+Entre na pasta do projeto:
 
-Execute o seguinte comando no terminal:
+```bash
+cd chamados-ads
+```
+
+Instale as dependências:
+
+```bash
+uv sync
+```
+
+## Execução
+
+Inicie a aplicação com o comando:
 
 ```bash
 uv run flask --app app run --host=0.0.0.0 --port=5000
 ```
 
-## Acesso à API
+## Endpoints disponíveis
 
-Com a aplicação em execução, acesse:
-
-[http://localhost:5000/](http://localhost:5000/)
-
-## Endpoints implementados
-
-| Método | Rota | Descrição |
+| Método | Endpoint | Descrição |
 |---|---|---|
-| GET | `/` | Retorna mensagem de funcionamento da API |
-| POST | `/chamados` | Cadastra um novo chamado |
-| GET | `/chamados` | Retorna todos os chamados cadastrados |
-| GET | `/chamados/{id}` | Consulta um chamado pelo identificador |
+| GET | `/` | Verifica se a API está funcionando |
+| POST | `/chamados` | Cadastra um chamado |
+| GET | `/chamados` | Lista todos os chamados |
+| GET | `/chamados/{id}` | Consulta um chamado pelo ID |
+| PUT | `/chamados/{id}` | Atualiza um chamado pelo ID |
+| DELETE | `/chamados/{id}` | Exclui um chamado pelo ID |
 
-## Exemplo de cadastro
+## Estrutura dos chamados
 
-Para cadastrar um chamado, envie uma requisição `POST` para `/chamados`, com o seguinte objeto JSON:
+Para cadastrar um chamado, são informados os seguintes campos:
 
-```json
-{
-  "titulo": "Impressora sem conexão",
-  "descricao": "A impressora do laboratório não aparece na rede.",
-  "solicitante": "Ana",
-  "prioridade": "media"
-}
+- `titulo`
+- `descricao`
+- `solicitante`
+- `prioridade`
+
+O sistema gera automaticamente um ID único e define o status inicial como `aberto`.
+
+Na atualização, também é possível alterar o status do chamado.
+
+## Documentação Swagger
+
+A API possui documentação interativa utilizando Flasgger.
+
+Para acessar, inicie a aplicação e abra:
+
+```text
+/apidocs/
 ```
 
-A API gera automaticamente um identificador inteiro e define o status inicial como `aberto`.
+A documentação permite visualizar e executar as operações disponíveis na API.
 
-### Resposta esperada
+O arquivo da especificação Swagger pode ser acessado em:
 
-Status HTTP: `201 Created`
-
-```json
-{
-  "mensagem": "Chamado criado com sucesso",
-  "chamado": {
-    "titulo": "Impressora sem conexão",
-    "descricao": "A impressora do laboratório não aparece na rede.",
-    "solicitante": "Ana",
-    "prioridade": "media",
-    "id": 1,
-    "status": "aberto"
-  }
-}
-```
-
-## Consulta de chamados
-
-A listagem dos chamados é realizada por meio de `GET /chamados`, retornando um array JSON com os registros cadastrados.
-
-Para consultar um chamado específico, utilize `GET /chamados/{id}`, substituindo `{id}` pelo identificador desejado.
-
-Caso o chamado não seja encontrado, a API retorna o status HTTP `404 Not Found` e a mensagem:
-
-```json
-{
-  "mensagem": "Chamado não encontrado"
-}
+```text
+/apispec_1.json
 ```
 
 ## Armazenamento dos dados
 
 Os chamados são armazenados temporariamente em memória, utilizando uma lista Python.
 
-Os dados podem ser perdidos ao reiniciar a aplicação, conforme previsto nos requisitos da atividade.
+Os dados podem ser perdidos ao reiniciar a aplicação, pois não foi utilizado banco de dados nesta atividade.
 
-## Observação
+## Testes
 
-Esta versão contempla as funcionalidades solicitadas para a atividade da Semana 02. Não foram implementadas funcionalidades de atualização, exclusão ou filtros de chamados.
+Foram realizados 10 testes manuais utilizando o Swagger UI, verificando:
+
+- Cadastro de chamados;
+- Listagem de chamados;
+- Consulta por ID;
+- Atualização de chamados;
+- Exclusão de chamados;
+- Tratamento de registros inexistentes.
+
+Todos os 10 testes apresentaram os resultados esperados.
+
+Os resultados estão registrados no arquivo `TESTES.md`.
+
+## Atividades desenvolvidas
+
+- **Semana 01:** Estrutura inicial da API com Flask.
+- **Semana 02:** Implementação do cadastro e consulta de chamados.
+- **Semana 03:** Implementação das operações de atualização e exclusão, documentação Swagger e testes manuais.
